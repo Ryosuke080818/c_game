@@ -38,6 +38,13 @@ struct Block{
 
 Block block[ROWS][COLS];
 
+//ボール描画関数
+void drawBalls(IplImage* img) {
+    Ball ball = {195, 480, 2, 2, 7}; //Ball型の構造体ballを定義
+    //円を描画するOpenCVの関数。中心の位置，半径，塗りつぶしとその色などを引数として渡している
+    cvCircle(img, cvPoint(ball.x, ball.y), ball.radius, CV_RGB(255, 255, 255), CV_FILLED, 8, 0);
+}
+
 //ブロック配置を初期化（消えた分も全て配置）
 void initBlocks(void) {
     //for文は外側が行、内側が列についての繰り返し処理
@@ -77,8 +84,10 @@ int main(void) {
     cvSet(image, CV_RGB(0, 60, 0), NULL);
     //既に定義したウィンドウの名前，後ろは画面サイズに合わせてウィンドウを表示する設定
     cvNamedWindow(WIN_NAME, CV_WINDOW_AUTOSIZE);
-    //ブロック描画関数呼び出し
+    //ブロック描画関数
     drawBlocks(image);
+    //ボール描画関数
+    drawBalls(image);
     //背景やブロックを描画してから画面を表示。先に表示すると描画が反映されない
     cvShowImage(WIN_NAME, image);
     
