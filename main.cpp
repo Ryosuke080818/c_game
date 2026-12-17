@@ -42,7 +42,7 @@ int main(void) {
     	iplImage* image; //画像を扱うための変数
 
 	image = cvCreateImage(　　//画像を作製する関数
-		cvSize(386, 480),    //横386ピクセル、横480ピクセル
+		cvSize(SCREEN_W, SCREEN_H),    //横386ピクセル、横480ピクセル
 		IPL_DEPTH_8U,		//１チャンネルあたり８ビット
 		3					//3チャンネルのカラー画像
 	);
