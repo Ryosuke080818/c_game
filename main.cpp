@@ -74,6 +74,20 @@ void drawBlocks(IplImage* img) {
         }
     }
 }
+//文字描画関数
+void drawText(IplImage* img) {
+    CvFont font;
+
+    //フォントの設定関数（フォント情報の保存、フォントの種類、文字の大きさ、横方向の倍率、文字の傾き、文字の太さ、線の種類）
+    cvInitFont(&font, CV_FONT_HERSHEY_SIMPLEX, 0.5, 1.0, 0, 1, 8);
+
+    //文字を描画
+    cvPutText(img, "SCORE: 0",      //描画する画像、表示する文字
+        cvPoint(10, 500),           //文字の左下の座標
+        &font,                      //フォント情報
+        CV_RGB(255, 255, 255));     //文字の色
+}
+
 
 int main(void) {
     //画像を作製する関数。既に定義したサイズに合わせる，１チャンネルあたり８ビット，3チャンネルのカラー画像
@@ -88,6 +102,8 @@ int main(void) {
     drawBlocks(image);
     //ボール描画関数
     drawBalls(image);
+    //文字描画関数
+    drawText(image);
     //背景やブロックを描画してから画面を表示。先に表示すると描画が反映されない
     cvShowImage(WIN_NAME, image);
     
